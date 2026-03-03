@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>天桂桂圆 · 千年贡品的故事</title>
+    
+    <!-- 引入思源宋体和思源黑体 -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- 引入Font Awesome图标库 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            /* 核心调色板 */
+            --bg-color: #fcfaf5; /* 宣纸米白 */
+            --text-main: #3a2820; /* 深棕/墨黑 */
+            --text-light: #6b5a50; /* 浅灰棕 */
+            --accent-red: #a43026; /* 朱红 */
+            --accent-gold: #c6a664; /* 雅金 */
+            --border-color: #e6dfd1;
+            
+            /* 字体设置 */
+            --font-serif: 'Noto Serif SC', 'SimSun', serif;
+            --font-sans: 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: 16px;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            line-height: 1.8;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* 移动端主容器，PC端居中显示 */
+        .container {
+            max-width: 480px; /* 适合手机的阅读宽度 */
+            margin: 0 auto;
+            background-color: var(--bg-color);
+            box-shadow: 0 0 20px rgba(0,0,0,0.03);
+            overflow-x: hidden;
+        }
+
+        section {
+            padding: 4rem 2rem;
+            position: relative;
+        }
+
+        /* 统一标题样式 */
+        .section-title {
+            font-family: var(--font-serif);
+            font-size: 1.5rem;
+            color: var(--text-main);
+            text-align: center;
+            margin-bottom: 3rem;
+            font-weight: 600;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 24px;
+            height: 2px;
+            background-color: var(--accent-red);
+        }
+
+        /* --- 1. 首屏 (Hero Section) --- */
+        .hero {
+            height: 100vh;
+            min-height: 600px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            /* 极简水墨山纹背景 (内嵌SVG) */
+            background-image: url("data:image/svg+xml,%3Csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 100 Q 25 80 50 100 T 100 100' fill='none' stroke='%23e6dfd1' stroke-width='1'/%3E%3Cpath d='M0 120 Q 30 90 60 120 T 120 120' fill='none' stroke='%23e6dfd1' stroke-width='0.5'/%3E%3C/svg%3E");
+            background-position: bottom center;
+            background-repeat: no-repeat;
+            background-size: 200% auto;
+        }
+
+        .hero-title {
+            font-family: var(--font-serif);
+            font-size: 3rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            letter-spacing: 4px;
+            writing-mode: vertical-rl;
+            text-orientation: upright;
+            height: 40vh;
+            color: var(--text-main);
+        }
+
+        .hero-subtitle {
+            font-family: var(--font-serif);
+            font-size: 1rem;
+            color: var(--accent-red);
+            letter-spacing: 2px;
+            margin-bottom: 2rem;
+        }
+
+        .hero-desc {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            max-width: 80%;
+        }
+
+        /* --- 新增图片素材样式 --- */
+        .brand-logo {
+            width: 80px; /* 控制Logo大小 */
+            margin-bottom: 1.5rem;
+            opacity: 0.95;
+            filter: contrast(1.1); /* 稍微增强Logo对比度 */
+        }
+
+        .img-line-art {
+            width: 100%;
+            max-width: 220px;
+            display: block;
+            margin: 0 auto 2.5rem;
+            mix-blend-mode: multiply; /* 正片叠底，让线稿完美融入宣纸背景 */
+            opacity: 0.85;
+        }
+
+        .scenery-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 6px;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 8px 20px rgba(58, 40, 32, 0.08);
+            border: 2px solid #fff; /* 增加相框感 */
+        }
+
+        /* 极简印章 */
+        .stamp {
+            display: inline-block;
+            border: 1px solid var(--accent-red);
+            color: var(--accent-red);
+            font-family: var(--font-serif);
+            padding: 4px 8px;
+            font-size: 0.8rem;
+            margin-top: 2rem;
+            letter-spacing: 2px;
+            border-radius: 2px;
+        }
+
+        /* --- 2. 精挑细选 --- */
+        .selection-list {
+            list-style: none;
+        }
+
+        .selection-item {
+            background: #fff;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: flex-start;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+            border: 1px solid var(--border-color);
+        }
+
+        .selection-icon {
+            color: var(--accent-gold);
+            font-size: 1.5rem;
+            margin-right: 1rem;
+            margin-top: 0.2rem;
+        }
+
+        .selection-text h4 {
+            font-family: var(--font-serif);
+            font-size: 1.1rem;
+            margin-bottom: 0.3rem;
+            color: var(--text-main);
+        }
+
+        .selection-text p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        /* --- 3. 古法技艺 --- */
+        .craft-intro {
+            background-color: rgba(164, 48, 38, 0.04);
+            border-left: 3px solid var(--accent-red);
+            padding: 1rem 1.2rem;
+            margin-bottom: 2rem;
+            font-size: 0.9rem;
+        }
+
+        .craft-intro strong {
+            color: var(--text-main);
+            font-family: var(--font-serif);
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 1px;
+            background-color: var(--border-color);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -1.75rem; /* 调整圆点位置贴合实线 */
+            top: 0.4rem;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: var(--bg-color);
+            border: 2px solid var(--accent-gold);
+        }
+
+        .timeline-item h4 {
+            font-family: var(--font-serif);
+            font-size: 1rem;
+            color: var(--text-main);
+            margin-bottom: 0.2rem;
+        }
+
+        .timeline-item p {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        /* 特殊高亮的步骤 */
+        .timeline-item.highlight::before {
+            border-color: var(--accent-red);
+            background-color: var(--accent-red);
+        }
+
+        /* --- 4. 文化底蕴 (竖排古籍风) --- */
+        .culture-section {
+            background-image: linear-gradient(to right, rgba(230, 223, 209, 0.2) 1px, transparent 1px);
+            background-size: 2.5rem 100%;
+            padding-top: 3rem;
+            padding-bottom: 3rem;
+        }
+
+        .book-quotes {
+            writing-mode: vertical-rl;
+            text-orientation: upright;
+            height: 350px;
+            margin: 0 auto;
+            font-family: var(--font-serif);
+            font-size: 1.2rem;
+            line-height: 2.5rem;
+            letter-spacing: 4px;
+        }
+
+        .book-quotes .quote {
+            margin-left: 1.5rem;
+        }
+
+        .book-quotes .source {
+            font-size: 0.9rem;
+            color: var(--accent-red);
+            display: inline-block;
+            margin-top: 1rem;
+        }
+
+        .culture-desc {
+            margin-top: 3rem;
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--text-light);
+            border-top: 1px solid var(--border-color);
+            padding-top: 1.5rem;
+        }
+
+        /* --- 5. 扫码溯源 --- */
+        .trace-box {
+            border: 1px solid var(--accent-gold);
+            padding: 2.5rem 1.5rem;
+            text-align: center;
+            position: relative;
+            background-color: #fff;
+        }
+
+        /* 极简印章式框线角落装饰 */
+        .trace-box::before, .trace-box::after {
+            content: '';
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            border: 2px solid var(--accent-red);
+        }
+        .trace-box::before { top: -2px; left: -2px; border-right: none; border-bottom: none; }
+        .trace-box::after { bottom: -2px; right: -2px; border-left: none; border-top: none; }
+
+        .trace-data {
+            margin: 1.5rem 0;
+            font-family: var(--font-serif);
+        }
+        
+        .trace-data p {
+            font-size: 0.95rem;
+            border-bottom: 1px dashed var(--border-color);
+            padding: 0.5rem 0;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .trace-data span.label { color: var(--text-light); }
+        .trace-data span.value { color: var(--text-main); font-weight: 600; }
+
+        /* --- 6. 底部行动按钮 --- */
+        .footer {
+            padding: 3rem 2rem;
+            text-align: center;
+            background-color: #f5f2eb;
+        }
+
+        .btn-primary {
+            display: block;
+            width: 100%;
+            padding: 1rem;
+            background-color: var(--text-main);
+            color: #fff;
+            text-align: center;
+            border: none;
+            border-radius: 4px;
+            font-size: 1.1rem;
+            font-family: var(--font-serif);
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(58, 40, 32, 0.2);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-red);
+            box-shadow: 0 6px 15px rgba(164, 48, 38, 0.3);
+        }
+
+        .qr-box {
+            margin: 2rem auto 1rem;
+            text-align: center;
+        }
+
+        .qr-box img {
+            width: 130px;
+            height: 130px;
+            padding: 6px;
+            background-color: #fff;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .qr-box p {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            margin-top: 0.8rem;
+            letter-spacing: 1px;
+        }
+
+        .copyright {
+            margin-top: 2rem;
+            font-size: 0.75rem;
+            color: #999;
+            line-height: 1.6;
+        }
+
+        /* --- 新增：开场动画 (Splash Screen) --- */
+        #splash-screen {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: var(--bg-color);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.8s ease-in-out, visibility 0.8s;
+            background-image: url("data:image/svg+xml,%3Csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 100 Q 25 80 50 100 T 100 100' fill='none' stroke='%23e6dfd1' stroke-width='1'/%3E%3C/svg%3E");
+            background-position: bottom center;
+        }
+        #splash-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+        .splash-logo {
+            width: 90px;
+            opacity: 0;
+            animation: splashFadeIn 1s forwards 0.2s;
+        }
+        .splash-text {
+            margin-top: 1.5rem;
+            font-family: var(--font-serif);
+            font-size: 1.1rem;
+            color: var(--text-main);
+            letter-spacing: 6px;
+            opacity: 0;
+            animation: splashFadeUp 1s forwards 0.8s;
+        }
+        @keyframes splashFadeIn { to { opacity: 1; transform: scale(1); } }
+        @keyframes splashFadeUp { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* --- 新增：滚动淡入交互 --- */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- 新增：祥云装饰 --- */
+        .cloud-deco {
+            position: absolute;
+            width: 140px;
+            height: 90px;
+            background-image: url("data:image/svg+xml;utf8,%3Csvg viewBox='0 0 1024 1024' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M720.5 385c-8.9-45.7-49.4-80.4-97.8-80.4-12.7 0-24.9 2.4-36.1 6.7-25-37.1-67.6-61.6-115.5-61.6-53.8 0-100.3 30.6-121.8 74.9-9-2.9-18.7-4.5-28.7-4.5-46.7 0-85.3 34-92.8 78.4-39.7 14.8-68 53.1-68 97.4 0 57.4 46.6 104 104 104h394.4c53 0 96-43 96-96 0-47.5-34.6-86.9-80.2-94.5zM263.8 543.9c-26.5 0-48-21.5-48-48 0-26.2 20.9-47.5 47-48 4.7 30.6 31 54.1 62.9 54.1 9.1 0 17.7-1.9 25.6-5.3-8.8 20.2-29 34.3-52.5 34.3v12.9c35.3 0 64-28.7 64-64 0-35.3-28.7-64-64-64-24.2 0-45.2 13.4-55.5 33.1-3.9-19.2-20.9-33.5-41.5-33.5-23.2 0-42 18.8-42 42 0 15.6 8.6 29.3 21.5 36.4-3.9-5.9-6.1-12.9-6.1-20.4 0-21 17-38 38-38 17 0 31.4 11.2 36.4 26.5l12.3-3.9c-6.6-20.1-25.3-34.7-47.4-34.7-27.6 0-50 22.4-50 50 0 23.4 16 43 37.7 48.6-4.4 5.4-7.2 12.2-7.2 19.7z' fill='%23c6a664' opacity='0.15'/%3E%3C/svg%3E");
+            background-size: contain;
+            background-repeat: no-repeat;
+            pointer-events: none;
+            z-index: 0;
+            animation: floatCloud 6s ease-in-out infinite alternate;
+        }
+        .cloud-1 { top: 18%; left: -20px; }
+        .cloud-2 { top: 45%; right: -30px; animation-delay: 2s; transform: scaleX(-1); }
+        .cloud-3 { top: 78%; left: -10px; animation-delay: 4s; }
+        
+        @keyframes floatCloud {
+            from { transform: translateY(0px) translateX(0px); }
+            to { transform: translateY(-15px) translateX(8px); }
+        }
+
+        /* --- 新增：AI助手交互样式 --- */
+        .ai-fab {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: var(--accent-red);
+            color: #fff;
+            padding: 12px 20px;
+            border-radius: 30px;
+            box-shadow: 0 4px 15px rgba(164, 48, 38, 0.4);
+            cursor: pointer;
+            z-index: 1000;
+            font-family: var(--font-serif);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: transform 0.3s;
+        }
+        .ai-fab:hover { transform: scale(1.05); }
+        
+        .ai-modal {
+            position: fixed;
+            bottom: 80px;
+            right: 20px;
+            width: 320px;
+            max-width: calc(100vw - 40px);
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            z-index: 1001;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+            transform-origin: bottom right;
+            opacity: 1;
+            transform: scale(1);
+        }
+        .ai-modal.hidden {
+            opacity: 0;
+            transform: scale(0.8);
+            pointer-events: none;
+        }
+        .ai-header {
+            background-color: var(--text-main);
+            color: var(--accent-gold);
+            padding: 15px;
+            font-family: var(--font-serif);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .ai-header i.close-btn { cursor: pointer; color: #fff; }
+        .ai-chat-box {
+            height: 300px;
+            overflow-y: auto;
+            padding: 15px;
+            background: var(--bg-color);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .chat-msg {
+            max-width: 85%;
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+        .chat-msg.bot {
+            background-color: #fff;
+            border: 1px solid var(--border-color);
+            align-self: flex-start;
+            border-bottom-left-radius: 0;
+            color: var(--text-main);
+        }
+        .chat-msg.user {
+            background-color: var(--accent-red);
+            color: #fff;
+            align-self: flex-end;
+            border-bottom-right-radius: 0;
+        }
+        .ai-input-area {
+            display: flex;
+            padding: 10px;
+            background: #fff;
+            border-top: 1px solid var(--border-color);
+        }
+        .ai-input-area input {
+            flex: 1;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            padding: 8px 15px;
+            outline: none;
+            font-family: var(--font-sans);
+        }
+        .ai-input-area button {
+            background: var(--text-main);
+            color: var(--accent-gold);
+            border: none;
+            border-radius: 50%;
+            width: 35px;
+            height: 35px;
+            margin-left: 8px;
+            cursor: pointer;
+        }
+        .loading-dots::after {
+            content: '.';
+            animation: dots 1.5s steps(5, end) infinite;
+        }
+        @keyframes dots { 0%, 20% { content: '.'; } 40% { content: '..'; } 60%, 100% { content: '...'; } }
+    </style>
+</head>
+<body>
+
+<!-- 开场动画 -->
+<div id="splash-screen">
+    <img src="https://i.postimg.cc/hPpYkjd9/tian-gui-dan-LOGO.png" alt="天桂Logo" class="splash-logo">
+    <div class="splash-text">天桂严选 · 千年传承</div>
+</div>
+
+<div class="container">
+    <!-- 祥云装饰 -->
+    <div class="cloud-deco cloud-1"></div>
+    <div class="cloud-deco cloud-2"></div>
+    <div class="cloud-deco cloud-3"></div>
+
+    <!-- 1. 顶部首屏 -->
+    <section class="hero">
+        <!-- 插入企业LOGO -->
+        <img src="https://i.postimg.cc/hPpYkjd9/tian-gui-dan-LOGO.png" alt="" class="brand-logo">
+        
+        <h1 class="hero-title">天桂桂圆<br>兴化千年</h1>
+        <p class="hero-subtitle">南桂圆 北人参</p>
+        <p class="hero-desc">自宋代起便是皇家贡品<br>莆田桂圆，风味独特，药食同源</p>
+        <div class="stamp">御制贡品</div>
+    </section>
+
+    <!-- 2. 精挑细选 -->
+    <section>
+        <h2 class="section-title">百颗选二 方得一品</h2>
+        
+        <!-- 插入桂圆线稿图，并设置了加载失败时的预备方案 -->
+        <img src="https://i.postimg.cc/ZKSZbCnG/gui-yuan-zhi-ye.png" onerror="this.src='https://placehold.co/220x220/fcfaf5/3a2820?text=[Image+of+桂圆的线稿图]'" alt="" class="img-line-art">
+
+        <ul class="selection-list">
+            <li class="selection-item">
+                <i class="fa-solid fa-ruler-combined selection-icon"></i>
+                <div class="selection-text">
+                    <h4>特级标准</h4>
+                    <p>果径≥27mm，符合国家地理标志严格标准。</p>
+                </div>
+            </li>
+            <li class="selection-item">
+                <i class="fa-solid fa-magnifying-glass selection-icon"></i>
+                <div class="selection-text">
+                    <h4>天桂严选</h4>
+                    <p>从特级桂圆中再次筛选，专取果径31mm+的霸王大果。</p>
+                </div>
+            </li>
+            <li class="selection-item">
+                <i class="fa-solid fa-crown selection-icon"></i>
+                <div class="selection-text">
+                    <h4>状元桂</h4>
+                    <p>100颗鲜果，仅选2颗制成，色泽黄亮，果肉软糯香甜。</p>
+                </div>
+            </li>
+        </ul>
+    </section>
+
+    <!-- 3. 古法技艺 -->
+    <section>
+        <h2 class="section-title">九道古法 果木焙香</h2>
+        
+        <div class="craft-intro">
+            <p><strong>非遗传承：</strong>莆田桂圆传统烘焙技艺（市级非遗）</p>
+            <p><strong>传承人：</strong>林玉涛（市级代表性传承人）</p>
+            <p style="margin-top: 0.5rem; font-size: 0.85rem;">龙眼木为火，土窑为灶，65℃恒温慢焙。古法烘焙技艺赋予桂圆独特的果木清香，最大程度保留营养，耐煮耐泡。</p>
+        </div>
+
+        <div class="timeline">
+            <div class="timeline-item">
+                <h4>第一道 · 剪果</h4><p>保留果蒂，锁住鲜甜</p>
+            </div>
+            <div class="timeline-item">
+                <h4>第二道 · 浸洗</h4><p>山泉净洗，洗去凡尘</p>
+            </div>
+            <div class="timeline-item">
+                <h4>第三道 · 摇砂</h4><p>特制细砂，摩擦去涩</p>
+            </div>
+            <div class="timeline-item">
+                <h4>第四道 · 晾干</h4><p>自然晾晒，沥干水分</p>
+            </div>
+            <div class="timeline-item highlight">
+                <h4>第五道 · 初焙</h4><p>核心工艺：龙眼木薪，武火定型</p>
+            </div>
+            <div class="timeline-item">
+                <h4>第六道 · 筛分</h4><p>剔除残次，保留初华</p>
+            </div>
+            <div class="timeline-item highlight">
+                <h4>第七道 · 复焙</h4><p>核心工艺：文火慢烘，逼出清香</p>
+            </div>
+            <div class="timeline-item">
+                <h4>第八道 · 再筛</h4><p>严苛把关，去劣存优</p>
+            </div>
+            <div class="timeline-item">
+                <h4>第九道 · 成品</h4><p>色泽褐黄，桂香四溢</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. 文化底蕴 -->
+    <section class="culture-section">
+        <h2 class="section-title">千年贡品 文献名邦</h2>
+        
+        <!-- 插入莆田风光/中式山水意境图 -->
+        <img src="https://i.postimg.cc/c4LKx9vS/unnamed.jpg" alt="" class="scenery-img">
+
+        <div class="book-quotes">
+            <div class="quote">
+                久服强魂聪明轻身不老<br>
+                <span class="source">——《神农本草经》</span>
+            </div>
+            <div class="quote">
+                食品以荔枝为贵 资益则龙眼为良<br>
+                <span class="source">——《本草纲目》</span>
+            </div>
+        </div>
+
+        <div class="culture-desc">
+            <p>宋代起兴化桂圆即为皇家贡品<br>享有“兴化桂圆甲天下”之美誉<br>2008年列为中国地理标志保护产品</p>
+        </div>
+    </section>
+
+    <!-- 5. 扫码溯源 -->
+    <section>
+        <h2 class="section-title">一盒一码 全程可溯</h2>
+        <div class="trace-box">
+            <i class="fa-solid fa-leaf" style="color: var(--accent-red); font-size: 1.5rem;"></i>
+            <div class="trace-data">
+                <p><span class="label">采摘基地</span> <span class="value">福建·莆田 华亭镇</span></p>
+                <p><span class="label">产品批次</span> <span class="value">TG-2026-A1</span></p>
+                <p><span class="label">烘焙日期</span> <span class="value">扫码可见最新日期</span></p>
+            </div>
+            <p style="font-size: 0.8rem; color: var(--text-light); margin-top: 1rem;">
+                每一颗桂圆，皆有迹可循
+            </p>
+        </div>
+    </section>
+
+    <!-- 6. 底部行动按钮 -->
+    <footer class="footer">
+        <!-- 按钮触发跳转小程序 -->
+        <button class="btn-primary" onclick="navigateToMiniProgram()">
+            进入商城 了解更多
+        </button>
+
+        <!-- 替换为真实的小程序二维码 -->
+        <div class="qr-box">
+            <img src="https://i.postimg.cc/vmqqKSxd/ping-mu-jie-tu-2026-03-03-135150.png" alt="">
+            <p>微信扫码进入商城</p>
+        </div>
+
+        <div class="copyright">
+            天桂桂圆现代产业园<br>位于莆田市城厢区华亭镇后塘村<br><br>
+            &copy; 天桂（福建）食品有限公司 版权所有
+        </div>
+    </footer>
+
+</div>
+
+<!-- 交互脚本 -->
+<script>
+    /**
+     * 跳转至微信小程序的方法
+     * 实际开发中，请根据您的前端架构替换此处逻辑
+     */
+    function navigateToMiniProgram() {
+        // --- 方案 1: 如果页面运行在微信小程序内部的 web-view 中 ---
+        /*
+        if (window.__wxjs_environment === 'miniprogram') {
+            wx.miniProgram.navigateTo({
+                url: '/pages/index/index' // 替换为实际的小程序页面路径
+            });
+            return;
+        }
+        */
+
+        // --- 方案 2: 如果页面运行在外部浏览器，通过 URL Scheme 唤起微信 ---
+        /*
+        // 此 Scheme 需由后端调用微信 API 动态生成
+        const wechatUrlScheme = 'weixin://dl/business/?t=XXXXXX'; 
+        window.location.href = wechatUrlScheme;
+        */
+
+        // 演示环境提示框
+        alert("此处触发微信小程序跳转。\n\n开发提示：\n请前端工程师在此处对接 wx.miniProgram.navigateTo 或 URL Scheme 跳转逻辑。");
+    }
+
+    /* =========================================
+       新增交互脚本：开场动画 & 滚动淡入
+       ========================================= */
+    document.addEventListener("DOMContentLoaded", () => {
+        // 1. 自动为关键元素添加淡入class
+        const animateSelectors = '.section-title, .selection-item, .timeline-item, .trace-box, .book-quotes, .culture-desc';
+        document.querySelectorAll(animateSelectors).forEach(el => {
+            el.classList.add('fade-in-up');
+        });
+
+        // 2. 滚动监听 (Intersection Observer)
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target); // 淡入后取消监听
+                }
+            });
+        }, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
+
+        document.querySelectorAll('.fade-in-up').forEach(el => observer.observe(el));
+    });
+
+    // 开场动画延时消失
+    window.addEventListener('load', () => {
+        setTimeout(() => {
+            const splash = document.getElementById('splash-screen');
+            if(splash) {
+                splash.classList.add('hidden');
+                setTimeout(() => splash.style.display = 'none', 800);
+            }
+        }, 1800); // 停留1.8秒后淡出
+    });
+
+    /* =========================================
+       新增智能问答：Gemini API 对接
+       ========================================= */
+    const apiKey = ""; // 执行环境将在运行时注入API Key
+    const chatBox = document.getElementById('chat-box');
+    const userInput = document.getElementById('user-input');
+
+    function toggleChat() {
+        const modal = document.getElementById('ai-modal');
+        modal.classList.toggle('hidden');
+    }
+
+    function addMessage(text, sender) {
+        const msgDiv = document.createElement('div');
+        msgDiv.className = `chat-msg ${sender}`;
+        if(sender === 'bot' && text === '...') {
+            msgDiv.innerHTML = `<span class="loading-dots">顾问思考中</span>`;
+            msgDiv.id = 'loading-msg';
+        } else {
+            msgDiv.innerText = text;
+        }
+        chatBox.appendChild(msgDiv);
+        chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    async function askGemini(question) {
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+        const payload = {
+            contents: [{ parts: [{ text: question }] }],
+            systemInstruction: { 
+                parts: [{ text: "你是一位专门讲解『天桂桂圆』的AI文化顾问。天桂桂圆是来自福建莆田的千年贡品，采用九道古法、龙眼木焙烤。你要用优雅、有文化底蕴、简短的中文回答用户关于桂圆的营养、历史、选购、品鉴等问题。如果用户打招呼，请自报家门。" }] 
+            }
+        };
+
+        const delays = [1000, 2000, 4000, 8000, 16000];
+        
+        for (let i = 0; i < 6; i++) {
+            try {
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                
+                if (!response.ok) throw new Error(`API Error: ${response.status}`);
+                const data = await response.json();
+                return data.candidates?.[0]?.content?.parts?.[0]?.text || "抱歉，顾问刚才走神了，请再问一次。";
+                
+            } catch (error) {
+                if (i === 5) return "抱歉，目前品鉴顾问正在忙碌，客官请稍后再试。";
+                await new Promise(r => setTimeout(r, delays[i])); // 指数退避重试
+            }
+        }
+    }
+
+    async function sendMessage() {
+        const text = userInput.value.trim();
+        if(!text) return;
+        
+        // 显示用户消息
+        addMessage(text, 'user');
+        userInput.value = '';
+        
+        // 显示加载动画
+        addMessage('...', 'bot');
+        
+        // 请求AI大模型
+        const responseText = await askGemini(text);
+        
+        // 移除加载动画，显示真实回答
+        const loadingMsg = document.getElementById('loading-msg');
+        if(loadingMsg) loadingMsg.remove();
+        
+        addMessage(responseText, 'bot');
+    }
+
+    userInput.addEventListener('keypress', function (e) {
+        if (e.key === 'Enter') sendMessage();
+    });
+
+</script>
+
+<!-- AI 悬浮按钮与窗口 UI -->
+<div class="ai-fab" onclick="toggleChat()">
+    <i class="fa-solid fa-sparkles"></i> AI 寻味顾问
+</div>
+<div id="ai-modal" class="ai-modal hidden">
+    <div class="ai-header">
+        <span><i class="fa-solid fa-leaf"></i> 寻味顾问</span>
+        <i class="fa-solid fa-xmark close-btn" onclick="toggleChat()"></i>
+    </div>
+    <div class="ai-chat-box" id="chat-box">
+        <div class="chat-msg bot">客官您好！我是天桂桂圆的品鉴顾问。关于这传世千年的莆田贡品，您想了解些什么？</div>
+    </div>
+    <div class="ai-input-area">
+        <input type="text" id="user-input" placeholder="例如：古法烘焙有何特点？">
+        <button onclick="sendMessage()"><i class="fa-solid fa-paper-plane"></i></button>
+    </div>
+</div>
+
+</body>
+</html>
